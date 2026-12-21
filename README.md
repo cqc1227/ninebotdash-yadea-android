@@ -3,34 +3,34 @@
 把开源安卓仪表壳 [NinebotDash](https://github.com/zyfzsi/NinebotDash)（GPL-3.0）适配九号之外的**雅迪电动车**车机投屏协议，让 Android 手机也能把仪表画面投到雅迪车机屏上。
 
 - 包名：`com.zyfzsi.ninebotdash`（沿用上游，未另起包名）
-- 版本：`1.7.4-yadea`（versionCode 38）
+- 版本：`1.7.5-yadea`（versionCode 39）
 - 面板规格：**4.3 / 5 / 6 / 7 寸六套**（4.3 与 6 寸各分新老款），与 iOS 雅迪版完全对齐
 - 系统要求：Android 8.0+（minSdk 26），targetSdk 35
 - 签名：**debug 签名**（可直接侧载；如曾安装过其他签名的 NinebotDash，请先卸载原版）
 
-## 下载（当前 v1.0）
+## 下载（当前 v1.1）
 
 | 文件 | 说明 |
 | --- | --- |
-| [`dist/NinebotDash-Yadea-Android-v1.0-release.apk`](dist/NinebotDash-Yadea-Android-v1.0-release.apk) | 当前版本，11.1 MiB，R8 优化，debug 签名 |
-| [Release v1.0](https://github.com/cqc1227/ninebotdash-yadea-android/releases/tag/v1.0) | 同版本发布页，提供直链下载 |
+| [`dist/NinebotDash-Yadea-Android-v1.1-release.apk`](dist/NinebotDash-Yadea-Android-v1.1-release.apk) | 当前版本，11.1 MiB，R8 优化，debug 签名 |
+| [Release v1.1](https://github.com/cqc1227/ninebotdash-yadea-android/releases/tag/v1.1) | 同版本发布页，提供直链下载 |
 
 直链下载（无需登录，推荐分享给群友）：
 
 ```
-https://github.com/cqc1227/ninebotdash-yadea-android/releases/download/v1.0/NinebotDash-Yadea-Android-v1.0-release.apk
+https://github.com/cqc1227/ninebotdash-yadea-android/releases/download/v1.1/NinebotDash-Yadea-Android-v1.1-release.apk
 ```
 
 ```
-版本    1.7.4-yadea (38)
+版本    1.7.5-yadea (39)
 大小    11,631,200 字节（约 11.1 MiB）
-SHA-256 86e1ea5eb84227bbdbf9f39e4e2ddb19fbdd5b779b979b0318cb19950eb02989
+SHA-256 8f82734b1d79df595acc786dc2d8de4b90fe4525aaf4cf05d2614ca945a6b0fe
 ```
 
 下载后建议校验：
 
 ```bash
-shasum -a 256 NinebotDash-Yadea-Android-v1.0-release.apk
+shasum -a 256 NinebotDash-Yadea-Android-v1.1-release.apk
 ```
 
 ## 安装
@@ -83,6 +83,13 @@ CRC     CRC-16/MODBUS，多项式 0xA001，初值 0xFFFF
 | `0x20` | 画布信息应答 |
 | `0x12` | 视频帧（UDP 8889） |
 | `0x13` | 导航结束（**非**保活帧） |
+
+## 版本沿革
+
+| 版本 | 状态 | 说明 |
+| --- | --- | --- |
+| v1.0 | 历史 | 首个安卓版本，六面板（4.3老/4.3新/5/6老/6新/7）接入雅迪协议 |
+| **v1.1** | **当前** | 修复车机画面停在首帧（速度一直显示 0）：推流循环改为对齐 iOS —— 只发新提交的帧、按目标 FPS 节流，避免 20–30 FPS 满速重发把车机 UDP 缓冲打满导致丢包卡帧 |
 
 ## 源码与自行编译
 
