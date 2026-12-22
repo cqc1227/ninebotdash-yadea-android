@@ -3,34 +3,34 @@
 把开源安卓仪表壳 [NinebotDash](https://github.com/zyfzsi/NinebotDash)（GPL-3.0）适配九号之外的**雅迪电动车**车机投屏协议，让 Android 手机也能把仪表画面投到雅迪车机屏上。
 
 - 包名：`com.zyfzsi.ninebotdash`（沿用上游，未另起包名）
-- 版本：`1.7.5-yadea`（versionCode 39）
+- 版本：`1.7.6-yadea`（versionCode 40），已合并上游官方 v1.7.2 (Build 35) 全部改动
 - 面板规格：**4.3 / 5 / 6 / 7 寸六套**（4.3 与 6 寸各分新老款），与 iOS 雅迪版完全对齐
 - 系统要求：Android 8.0+（minSdk 26），targetSdk 35
 - 签名：**debug 签名**（可直接侧载；如曾安装过其他签名的 NinebotDash，请先卸载原版）
 
-## 下载（当前 v1.1）
+## 下载（当前 v1.2）
 
 | 文件 | 说明 |
 | --- | --- |
-| [`dist/NinebotDash-Yadea-Android-v1.1-release.apk`](dist/NinebotDash-Yadea-Android-v1.1-release.apk) | 当前版本，11.1 MiB，R8 优化，debug 签名 |
-| [Release v1.1](https://github.com/cqc1227/ninebotdash-yadea-android/releases/tag/v1.1) | 同版本发布页，提供直链下载 |
+| [`dist/NinebotDash-Yadea-Android-v1.2-release.apk`](dist/NinebotDash-Yadea-Android-v1.2-release.apk) | 当前版本，11.1 MiB，R8 优化，debug 签名 |
+| [Release v1.2](https://github.com/cqc1227/ninebotdash-yadea-android/releases/tag/v1.2) | 同版本发布页，提供直链下载 |
 
 直链下载（无需登录，推荐分享给群友）：
 
 ```
-https://github.com/cqc1227/ninebotdash-yadea-android/releases/download/v1.1/NinebotDash-Yadea-Android-v1.1-release.apk
+https://github.com/cqc1227/ninebotdash-yadea-android/releases/download/v1.2/NinebotDash-Yadea-Android-v1.2-release.apk
 ```
 
 ```
-版本    1.7.5-yadea (39)
-大小    11,631,200 字节（约 11.1 MiB）
-SHA-256 8f82734b1d79df595acc786dc2d8de4b90fe4525aaf4cf05d2614ca945a6b0fe
+版本    1.7.6-yadea (40)
+大小    11,664,772 字节（约 11.1 MiB）
+SHA-256 7c7a6219a106aa086c008ae539e9e06feecfe7b992cbc15bd3576ba5376d45b1
 ```
 
 下载后建议校验：
 
 ```bash
-shasum -a 256 NinebotDash-Yadea-Android-v1.1-release.apk
+shasum -a 256 NinebotDash-Yadea-Android-v1.2-release.apk
 ```
 
 ## 安装
@@ -89,7 +89,8 @@ CRC     CRC-16/MODBUS，多项式 0xA001，初值 0xFFFF
 | 版本 | 状态 | 说明 |
 | --- | --- | --- |
 | v1.0 | 历史 | 首个安卓版本，六面板（4.3老/4.3新/5/6老/6新/7）接入雅迪协议 |
-| **v1.1** | **当前** | 修复车机画面停在首帧（速度一直显示 0）：推流循环改为对齐 iOS —— 只发新提交的帧、按目标 FPS 节流，避免 20–30 FPS 满速重发把车机 UDP 缓冲打满导致丢包卡帧 |
+| v1.1 | 历史 | 修复车机画面停在首帧（速度一直显示 0）：推流循环改为对齐 iOS —— 只发新提交的帧、按目标 FPS 节流，避免 20–30 FPS 满速重发把车机 UDP 缓冲打满导致丢包卡帧 |
+| **v1.2** | **当前** | 合并官方上游 v1.7.1 → v1.7.2 (Build 35) 全部 76 个文件改动（蓝石 BLE 控制器驱动、高德分享链接 / GPX·KML 路线导入、25 km/h 满刻度显示、渲染性能优化等），雅迪六面板与推流节流逻辑完整保留；177 个单元测试通过 |
 
 ## 源码与自行编译
 
@@ -97,7 +98,7 @@ CRC     CRC-16/MODBUS，多项式 0xA001，初值 0xFFFF
 
 ## 已知限制
 
-- **尚未在雅迪实车上完成安卓端出画验证**（协议逻辑与 iOS 实车验证版逐字节对齐，151 个单元测试通过，但安卓真机连车机仍需实测）。如有问题请带日志反馈。
+- **实车验证进行中**：v1.1 已修复网友反馈的「车机停在首帧、速度恒 0」，如仍有异常请带 App 内「诊断日志 → 复制全部」反馈。协议逻辑与 iOS 实车验证版逐字节对齐，177 个单元测试通过。
 - 车机热点必须由系统 Wi-Fi 手动连接；连上车机 Wi-Fi 后手机将短暂断网（投屏走局域网，正常）。
 - **面板必须选对**：选错尺寸不会 0 帧，但画面会拉伸或被裁。
 - 车机若不回 `0x20` 画布应答，会在 4 秒兜底后按所选面板尺寸推流。
